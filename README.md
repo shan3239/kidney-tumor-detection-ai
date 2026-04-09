@@ -47,7 +47,7 @@ A Django-based web application for kidney image analysis, tumor classification, 
 
 3. Install required packages:
    ```bash
-   pip install django tensorflow opencv-python pillow numpy
+   pip install -r requirements.txt
    ```
 
 4. Apply migrations:
@@ -86,6 +86,8 @@ The application uses three pre-trained Keras models:
 ## Project Structure
 
 - `manage.py`
+- `requirements.txt`
+- `.gitignore`
 - `PROJECT/`
   - `settings.py`
   - `urls.py`

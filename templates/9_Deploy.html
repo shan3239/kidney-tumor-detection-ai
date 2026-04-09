@@ -1,0 +1,156 @@
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEPLOY</title>
+
+<style>
+                body{
+                    background:url("/static/images/TT.jpg");
+                    background-repeat: no-repeat;
+                    background-attachment: fixed;
+                    background-size: 100% 100%;
+                }
+                .container{
+                    width: 500px;
+                    height: 300px;
+                    background-color: rgb(213, 216, 173, 0.3);
+                    border-style: solid;
+                }
+                form{
+                    margin-top: 50px;
+                    margin-left: 40px;
+                }
+
+
+
+
+                :root {
+                    --color-primary: #4B888C;
+                    --color-primary-light: #76B9BD;
+                    --color-primary-lightest: #D6EBEC;
+                    --color-secondary: #76BDA4;
+                  }
+                
+                *, *::before, *::after {
+                    margin: 0;
+                    padding: 0;
+                    box-sizing: inherit;
+                        font-family: 'Inter', sans-serif;
+                }
+                
+                
+                
+                
+                .weekly {
+                    background-color: #000000;
+                    color: rgb(134, 134, 134);
+                    font-family: 'Times New Roman', Times, serif;
+                }
+
+                .weekly1 {
+                    background-color: #727272;
+                    color: rgb(121, 0, 0);
+                    font-family: 'Times New Roman', Times, serif;
+                }
+
+                .weekly2 {
+                    background-color: #c7c7c7;
+                    color: rgb(0, 11, 110);
+                    font-family: 'Times New Roman', Times, serif;
+                }
+
+                .weekly3 {
+                    background-color: #ffffff;
+                    color: rgb(0, 53, 0);
+                    font-family: 'Times New Roman', Times, serif;
+                }
+                .weekly h2 {
+                    color: #fff !important;
+                }
+                
+                
+                
+
+
+
+
+</style>
+</head>
+<body>
+    <center><h1 style="color: white;">KIDNEY TUMOR AND NORMAL SEGMENTATION</h1><br><br><br>
+        <div class="container"><br>
+            <a href="{% url 'Home_4' %}" style="color: white;font-size: 20px;">HOME</a>
+            <form action="{% url 'Deploy_9' %}" method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <p style="margin-right: 170px;">*This field is requied</p>
+                {{ form.as_p }}
+                <input type="submit" Value='UPLOAD' style="margin-right: 230px;">
+            </form><br><br><br><br>
+        </div>
+    </center><br>
+    {% if image_uri %}
+    <center>
+
+        <h3 style="color: rgb(255, 255, 255);font-size: 30px;"> {{output}}</h3><br><br>
+        <h4 style="color: rgb(255, 255, 255);">ORIGINAL_IMAGE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; MASK IMAGE</h4>
+        
+        <img src="{{ obj.image.url }}" height="200" width="200">
+        <img src={{ image_uri }} height="200" width="200"><br><br>
+
+
+
+
+
+        <section class="weekly">
+            <h2>Prevention of Kidney Tumor</h2><br>
+
+            <h4 style="color: rgb(255, 255, 255);font-size: 20px;"> {{answer}}</h4><br>
+
+            
+        </section><br><br>
+
+        <section class="weekly1">
+            <h2>Precaution of Kidney Tumor</h2><br>
+
+            <h4 style="color: rgb(0, 0, 0);font-size: 20px;"> {{out}}</h4><br>
+
+            
+        </section><br><br>
+
+        <section class="weekly2">
+            <h2>Causes of Kidney Tumor</h2><br>
+
+            <h4 style="color: rgb(43, 43, 43);font-size: 20px;"> {{put}}</h4><br>
+
+            
+        </section><br><br>
+
+        <section class="weekly3">
+            <h2>Symptoms of Kidney Tumor</h2><br>
+
+            <h4 style="color: rgb(0, 0, 0);font-size: 20px;"> {{ans}}</h4><br>
+
+            
+        </section>
+
+        
+
+
+
+
+
+
+
+
+        
+        
+        
+        
+    </center>
+    {% endif %}
+</body>
+</html>

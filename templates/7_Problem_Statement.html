@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+          @import url(https://fonts.googleapis.com/css?family=Abel);
+
+          body {
+            background-color: #000;
+            font-family: "Abel";
+            font-size: 20px;
+            line-height: 30px;
+          }
+          h1 {
+            font-size: 32px;
+            margin-bottom: 30px;
+          }
+          section {
+            padding: 120px 40px 0;
+            position: relative;
+            overflow: hidden;
+          }
+          section:first-of-type {
+            padding-top: 50px;
+          }
+          section:before {
+            content: " ";
+            position: absolute;
+            top: -115px;
+            left: 0;
+            height: 60px;
+            right: 0;
+            transform-origin: 0 0 0;
+            transform: rotate(calc(100vw*2)deg) scale(2);
+          }
+          section > .content {
+            padding: 20px 20px 100px;
+            position: relative;
+          }
+          .white,
+          .white + *:before {
+            background-color: #98b8ca;
+            color: #000;
+          }
+          .grey,
+          .grey + *:before {
+            background-color: #d3b093;
+            color: #fff;
+          }
+  </style>
+</head>
+<body>
+
+  <section class="grey">
+    <div class="content">
+      <h1 style="font-size: 55px;">BASE PAPER DEMERITS</h1><br>
+      <h2>•	They did only classification process.</h2>
+      <h2>•	They did not implement deployment not done.</h2>
+      <h2>•	Accuracy was low.</h2>
+      
+    </div>
+  </section>
+  <section class="white">
+    <div class="content">
+      <h1 style="font-size: 55px;">PROPOSED SYSTEM MERITS</h1><br>
+      <h2>•	We classify the object and segmented.</h2>
+      <h2>•	Develop framework based application for deployment purpose.</h2>
+      <h2>•	Accuracy & performance level was improved.</h2>
+    </div>
+  </section>
+  
+
+  
+  
+</body>
+</html>
